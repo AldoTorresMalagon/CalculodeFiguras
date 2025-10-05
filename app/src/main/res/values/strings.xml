@@ -1,0 +1,9 @@
+<resources>
+    <string name="app_name">Calculo de Figuras</string>
+    <string-array name="figuras">
+        <item>Rectángulo</item>
+        <item>Círculo</item>
+        <item>Triángulo</item>
+        <item>Rombo</item>
+    </string-array>
+</resources>

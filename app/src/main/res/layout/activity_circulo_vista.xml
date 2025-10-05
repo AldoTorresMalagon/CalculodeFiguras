@@ -1,0 +1,54 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="16dp">
+    <ImageView
+        android:layout_width="match_parent"
+        android:layout_height="159dp"
+        android:src="@mipmap/circulo" />
+
+    <EditText
+        android:id="@+id/txtRadio"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Radio"
+        android:inputType="numberDecimal" />
+
+    <Button
+        android:id="@+id/btnShowArea"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Calcular Área"
+        android:layout_marginTop="8dp" />
+
+    <Button
+        android:id="@+id/btnShowPerimetro"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Calcular Perímetro"
+        android:layout_marginTop="8dp" />
+
+    <Button
+        android:id="@+id/btnValidar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Validar Datos"
+        android:layout_marginTop="8dp" />
+
+    <TextView
+        android:id="@+id/txvResultado"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Resultado:"
+        android:textSize="18sp"
+        android:layout_marginTop="12dp"
+        android:textStyle="bold" />
+
+    <Button
+        android:id="@+id/btnRegresar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Regresar al Menú"
+        android:layout_marginTop="16dp" />
+</LinearLayout>

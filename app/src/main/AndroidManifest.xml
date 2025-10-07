@@ -11,15 +11,23 @@
         android:roundIcon="@mipmap/ico2"
         android:supportsRtl="true"
         android:theme="@style/Theme.CalculoDeFiguras">
+
+        <!-- Activity principal: menú de figuras -->
         <activity
             android:name=".MainActivity"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
-
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <!-- Activities de cada figura -->
+        <activity android:name=".Vista.RectanguloVista" />
+        <activity android:name=".Vista.CirculoVista" />
+        <activity android:name=".Vista.TrianguloVista" />
+        <activity android:name=".Vista.RomboVista" />
+
     </application>
 
 </manifest>

@@ -58,12 +58,12 @@ class CirculoVista: AppCompatActivity(), CirculoContrato.Vista
 
     override fun mostrarArea(area: Float)
     {
-        txtResultado.text = "Área: $area"
+        txtResultado.text = "Área: ${area}"
     }
 
     override fun mostrarPerimetro(perimetro: Float)
     {
-        txtResultado.text = "Perímetro: $perimetro"
+        txtResultado.text = "Perímetro: ${perimetro}"
     }
 
     override fun mostrarValidacion(valido: Boolean)

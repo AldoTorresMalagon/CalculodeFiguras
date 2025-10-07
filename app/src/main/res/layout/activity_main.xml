@@ -1,96 +1,34 @@
-<?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/main"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center"
+    android:padding="16dp">
 
-    <LinearLayout
+    <ImageView
+        android:layout_width="match_parent"
+        android:layout_height="159dp"
+        android:src="@mipmap/fig" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Seleccione una figura"
+        android:textSize="24sp"
+        android:layout_marginBottom="16dp" />
+
+    <Spinner
+        android:id="@+id/spnFigura"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:padding="16dp">
+        android:entries="@array/figuras" />
 
-        <ImageView
-            android:layout_width="match_parent"
-            android:layout_height="159dp"
-            android:src="@mipmap/fig" />
+    <Button
+        android:id="@+id/btnEntrar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Ingresar"
+        android:layout_marginTop="24dp" />
 
-        <TextView
-            android:id="@+id/txtInstrucciones"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:layout_marginBottom="8dp"
-            android:text="Seleccione la figura e ingrese los valores correspondientes:"
-            android:textSize="16sp"
-            android:textStyle="bold" />
-
-        <Spinner
-            android:id="@+id/spnFigura"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:entries="@array/figuras" />
-
-        <LinearLayout
-            android:id="@+id/llCampos"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:orientation="vertical">
-
-            <EditText
-                android:id="@+id/edtBase"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:hint="Base"
-                android:inputType="numberDecimal" />
-
-            <EditText
-                android:id="@+id/edtAltura"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:hint="Altura"
-                android:inputType="numberDecimal" />
-
-            <EditText
-                android:id="@+id/edtLadoRadio"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:hint="Lado / Radio"
-                android:inputType="numberDecimal"
-                android:visibility="gone" />
-
-            <EditText
-                android:id="@+id/edtDiagonalMayor"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:hint="Diagonal mayor"
-                android:inputType="numberDecimal"
-                android:visibility="gone" />
-
-            <EditText
-                android:id="@+id/edtDiagonalMenor"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:hint="Diagonal menor"
-                android:inputType="numberDecimal"
-                android:visibility="gone" />
-        </LinearLayout>
-
-        <Button
-            android:id="@+id/btnCalcular"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:text="Calcular" />
-
-        <TextView
-            android:id="@+id/txvRes"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:text="Resultado:"
-            android:textSize="18sp" />
-
-    </LinearLayout>
-</ScrollView>
+</LinearLayout>

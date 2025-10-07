@@ -13,38 +13,47 @@ import com.example.calculodefiguras.R
 
 class TrianguloVista: AppCompatActivity(), TrianguloContrato.Vista
 {
+    //declaramos a txtResultado poder usarlo
     private lateinit var txtResultado: TextView
+    //declaramos el presentador que vamos a ocupar en la vista
     private lateinit var presentador: TrianguloContrato.Presentador
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_triangulo_vista)
 
-        val edtLado = findViewById<EditText>(R.id.txtLado)
-        val btnArea = findViewById<Button>(R.id.btnShowArea)
-        val btnPerimetro = findViewById<Button>(R.id.btnShowPerimetro)
-        val btnValidar = findViewById<Button>(R.id.btnValidar)
+        //inicializamos los componentes que vamos a utilizar
+        val txtl1=findViewById<EditText>(R.id.edtl1)
+        val txtl2=findViewById<EditText>(R.id.edtl2)
+        val txtl3=findViewById<EditText>(R.id.edtl3)
+        val btnArea=findViewById<Button>(R.id.btnArea)
+        val btnPerimetro=findViewById<Button>(R.id.btnPerimetro)
+        val btnTipo=findViewById<Button>(R.id.btnTipo)
         val btnRegresar = findViewById<Button>(R.id.btnRegresar)
+
         txtResultado = findViewById(R.id.txvResultado)
 
         presentador = TrianguloPresentador(this)
 
-        btnArea.setOnClickListener {
-            val lado = edtLado.text.toString().toFloatOrNull()
-            if (lado != null) presentador.calculaArea(lado)
-            else mostrarError("Ingresa un lado válido")
-        }
-
         btnPerimetro.setOnClickListener {
-            val lado = edtLado.text.toString().toFloatOrNull()
-            if (lado != null) presentador.calculaPerimetro(lado)
-            else mostrarError("Ingresa un lado válido")
+            val l1= txtl1.text.toString().toFloat()
+            val l2=txtl2.text.toString().toFloat()
+            val l3=txtl3.text.toString().toFloat()
+            presentador.perimetro(l1,l2,l3)
         }
 
-        btnValidar.setOnClickListener {
-            val lado = edtLado.text.toString().toFloatOrNull()
-            if (lado != null) presentador.validarTriangulo(lado)
-            else mostrarError("Ingresa un lado")
+        btnArea.setOnClickListener {
+            val l1= txtl1.text.toString().toFloat()
+            val l2=txtl2.text.toString().toFloat()
+            val l3=txtl3.text.toString().toFloat()
+            presentador.area(l1,l2,l3)
+        }
+
+        btnTipo.setOnClickListener {
+            val l1= txtl1.text.toString().toFloat()
+            val l2=txtl2.text.toString().toFloat()
+            val l3=txtl3.text.toString().toFloat()
+            presentador.tipo(l1,l2,l3)
         }
 
         btnRegresar.setOnClickListener {
@@ -52,25 +61,26 @@ class TrianguloVista: AppCompatActivity(), TrianguloContrato.Vista
             startActivity(intent)
             finish()
         }
+
     }
 
-    override fun mostrarArea(area: Float)
+    override fun showArea(area: Float)
     {
-        txtResultado.text = "Área: $area"
+        txtResultado.text="El area es : ${area}"
     }
 
-    override fun mostrarPerimetro(perimetro: Float)
+    override fun showPerimetro(perimetro: Float)
     {
-        txtResultado.text = "Perímetro: $perimetro"
+        txtResultado.text="El perimetro es : ${perimetro}"
     }
 
-    override fun mostrarValidacion(valido: Boolean)
+    override fun showTipo(tipo: String)
     {
-        txtResultado.text = if (valido) "Lado válido" else "Lado inválido"
+        txtResultado.text="El triangulo es ${tipo}"
     }
 
-    override fun mostrarError(msg: String)
+    override fun showError(msg: String)
     {
-        txtResultado.text = msg
+        txtResultado.text=msg
     }
 }
